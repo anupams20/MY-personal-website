@@ -255,7 +255,32 @@
   <div class="wrap">
     <p class="mile"><span class="mile__n">3</span><span data-i18n="mile.4">The proof</span></p>
     <h2 class="h2" data-i18n-html="h2.work">Real clinics. <span class="hl">Open them.</span></h2>
-    <div class="work work--clients cards--swipe">
+    <style>
+    /* client showcase carousel — one site at a time, auto-rotating */
+    .wkcar{max-width:800px;margin:0 auto 38px}
+    .wkcar__view{overflow:hidden}
+    .wkcar__track{display:flex;transition:transform .55s cubic-bezier(.22,.61,.36,1);will-change:transform}
+    .wkcar__track .work__item{flex:0 0 100%;min-width:100%}
+    /* cards 2/3 sit off-screen inside the track, so the scroll-reveal observer
+       never fires for them — the slide transition is the motion here */
+    html.js .wkcar .work__item.reveal{opacity:1;transform:none}
+    .wkcar .work__item h3{font-size:19px}
+    /* fade mode: cards stacked in one grid cell, active one dissolves in
+       (!important needed to beat the reveal overrides above) */
+    .wkcar--fade .wkcar__track{display:grid;transition:none}
+    .wkcar--fade .wkcar__track .work__item{grid-area:1/1;min-width:0;opacity:0!important;transform:none!important;transition:opacity .65s ease;pointer-events:none}
+    .wkcar--fade .wkcar__track .work__item.cur{opacity:1!important;pointer-events:auto}
+    .wkcar__nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px}
+    .wkcar__btn{width:42px;height:42px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;color:var(--ink);transition:border-color .15s ease,color .15s ease,transform .15s ease}
+    .wkcar__btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+    .wkcar__dots{display:flex;gap:8px}
+    .wkcar__dot{width:9px;height:9px;border-radius:999px;border:0;background:#cfd6de;cursor:pointer;padding:0;transition:background .25s ease,width .25s ease}
+    .wkcar__dot.on{background:var(--accent);width:28px}
+    @media(prefers-reduced-motion:reduce){.wkcar__track{transition:none}}
+    </style>
+    <div class="wkcar" id="clientCar" aria-roledescription="carousel" aria-label="Live client websites">
+      <div class="wkcar__view">
+        <div class="wkcar__track" id="wkTrack">
       <article class="work__item">
         <a class="work__thumb" href="https://little-heart-child-care.web.app/" target="_blank" rel="noopener" aria-label="Open Little Heart Child Care Centre — live client website">
           <div class="lazyfr lazyfr--shot" data-src="https://little-heart-child-care.web.app/" data-title="Live preview of Little Heart Child Care Centre, Bareilly" role="button" tabindex="0" style="background-image:url('images/clients/little-heart.webp')"><span class="lazyfr__btn">▶ <span>Tap to preview</span></span></div>
@@ -274,8 +299,63 @@
         <h3>Dr. Deepika Rawat — Gynecologist, Mumbai</h3>
         <p data-i18n="work.2.p">Gynaecology clinic. Website with Google reviews + WhatsApp booking.</p>
       </article>
-      
+      <article class="work__item">
+        <a class="work__thumb" href="https://dwaikaverma.com/" target="_blank" rel="noopener" aria-label="Open Aaroh Neuropsychiatry and Sexual Wellness Centre — live client website">
+          <div class="lazyfr lazyfr--shot" data-src="https://dwaikaverma.com/" data-title="Live preview of Aaroh Neuropsychiatry and Sexual Wellness Centre, Gorakhpur" role="button" tabindex="0" style="background-image:url('images/clients/aaroh.webp')"><span class="lazyfr__btn">▶ <span>Tap to preview</span></span></div>
+          <span class="work__open">Open ↗</span>
+        </a>
+        <span class="work__badge">✓ Live client</span>
+        <h3>Aaroh Neuropsychiatry — Gorakhpur</h3>
+        <p data-i18n="work.4.p">Neuropsychiatry clinic. Premium website on the doctor's own domain.</p>
+      </article>
+        </div>
+      </div>
+      <div class="wkcar__nav">
+        <button class="wkcar__btn" id="wkPrev" type="button" aria-label="Previous website">‹</button>
+        <div class="wkcar__dots" id="wkDots" aria-label="Choose website"></div>
+        <button class="wkcar__btn" id="wkNext" type="button" aria-label="Next website">›</button>
+      </div>
     </div>
+    <script>
+    /* auto-rotate the client showcase — keeps moving; a manual arrow/dot/swipe
+       just delays it 10s; only an opened live preview parks it */
+    (function(){
+      var car=document.getElementById('clientCar');if(!car)return;
+      var track=document.getElementById('wkTrack'),n=track.children.length,i=0,timer=null,resumeT=null,previewing=false,onScreen=true;
+      var dots=document.getElementById('wkDots');
+      for(var k=0;k<n;k++)(function(k){
+        var d=document.createElement('button');d.type='button';d.className='wkcar__dot'+(k?'':' on');
+        d.setAttribute('aria-label','Website '+(k+1)+' of '+n);
+        d.addEventListener('click',function(){go(k);rest();});dots.appendChild(d);
+      })(k);
+      var FADE=car.classList.contains('wkcar--fade');
+      function go(k){i=(k%n+n)%n;
+        if(FADE){for(var f=0;f<n;f++)track.children[f].classList.toggle('cur',f===i);}
+        else track.style.transform='translateX(-'+(i*100)+'%)';
+        for(var j=0;j<n;j++)dots.children[j].classList.toggle('on',j===i);}
+      go(0);
+      function halt(){clearInterval(timer);timer=null;clearTimeout(resumeT);}
+      function start(){if(timer||previewing||!onScreen)return;
+        if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+        timer=setInterval(function(){if(!document.hidden)go(i+1);},2000);}
+      function rest(){halt();previewing=false;resumeT=setTimeout(start,10000);}
+      document.getElementById('wkPrev').addEventListener('click',function(){go(i-1);rest();});
+      document.getElementById('wkNext').addEventListener('click',function(){go(i+1);rest();});
+      /* opening a live preview = reading mode, park until next manual move */
+      car.addEventListener('click',function(e){var t=e.target;while(t&&t!==car){if(t.classList&&t.classList.contains('lazyfr')){previewing=true;halt();break;}t=t.parentNode;}},true);
+      /* swipe on touch screens */
+      var x0=null;
+      track.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+      track.addEventListener('touchend',function(e){if(x0===null)return;
+        var dx=e.changedTouches[0].clientX-x0;x0=null;
+        if(Math.abs(dx)>42){go(dx<0?i+1:i-1);rest();}},{passive:true});
+      /* rotate only while the section is actually on screen */
+      if('IntersectionObserver' in window){
+        new IntersectionObserver(function(es){es.forEach(function(en){
+          onScreen=en.isIntersecting;if(onScreen)start();else halt();});},{threshold:.2}).observe(car);
+      }else start();
+    })();
+    </script>
 
     <div class="watesti reveal">
       <p class="watesti__eye" data-i18n="testi.eye">💬 Straight from a client's WhatsApp</p>
@@ -505,7 +585,7 @@
   </a>
 </div>
 
-<script src="i18n.js?v=21"></script>
+<script src="i18n.js?v=22"></script>
 <script src="script.js?v=16"></script>
 <script>
 /* before/after toggle */
@@ -549,7 +629,7 @@ try{
     if(a.href.indexOf('tel:')===0)ev('call');
     else if(a.href.indexOf('wa.me/')>-1)ev('wa');
     else if(a.href.indexOf('mailto:')===0)ev('email');
-    else if(a.href.indexOf('little-heart-child-care.web.app')>-1||a.href.indexOf('dr-deepika-rawat.web.app')>-1)ev('client');
+    else if(a.href.indexOf('little-heart-child-care.web.app')>-1||a.href.indexOf('dr-deepika-rawat.web.app')>-1||a.href.indexOf('dwaikaverma.com')>-1)ev('client');
     else if(a.href.indexOf('up-hospitals.web.app')>-1)ev('demo');
   },true);
   var marks={25:0,50:0,75:0,100:0},maxS=0;

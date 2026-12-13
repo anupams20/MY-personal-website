@@ -249,6 +249,7 @@ window.I18N = {
       'work.1.p': 'बच्चों की क्लिनिक। वेबसाइट + OPD सॉफ़्टवेयर, रोज़ाना use.',
       'work.2.p': 'Gynaecology क्लिनिक। Google reviews + WhatsApp booking वाली वेबसाइट.',
       'work.3.p': '₹34,999 वाला पैकेज, live. Department, booking, packages.',
+      'work.4.p': 'Neuropsychiatry क्लिनिक। डॉक्टर के अपने domain पर premium वेबसाइट.',
       'tap.preview': 'Live साइट देखें', 'tap.preview2': 'Live साइट देखें', 'tap.preview3': 'Live डेमो देखें',
 
       /* round-2: personalisation + trust strips */
@@ -334,10 +335,11 @@ window.I18N = {
       'ab.check.h': 'मेरी बात पर नहीं — 60 second में खुद जाँचिए।',
       'v.1': 'LinkedIn देखें', 'v.1s': 'public profile — 30 sec',
       'v.2': 'Video call पर बात करें', 'v.2s': 'WhatsApp पर — एक बार बात कर लीजिए',
-      'v.3': 'Live clinics खोलें', 'v.3s': 'Bareilly · Mumbai — आज चल रही हैं',
+      'v.3': 'Live clinics खोलें', 'v.3s': 'Bareilly · Mumbai · Gorakhpur — आज चल रही हैं',
       'v.4': 'पहले demo देखें', 'v.4s': 'पसंद न आए तो एक रुपया नहीं',
       'ab.client': 'मेरे client से बात करनी हो? WhatsApp पर पूछिए — उनकी permission से ही number share होता है।',
       'ab.live2': 'दूसरी live clinic: Dr. Deepika Rawat — Gynecologist, Mumbai ↗',
+      'ab.live3': 'तीसरी live clinic: Aaroh Neuropsychiatry — Dr. Dwarika Verma, Gorakhpur ↗',
       'ss.1': 'पहले demo', 'ss.2': 'Domain आपके नाम', 'ss.3': 'सारे logins आपको', 'ss.4': 'कोई lock-in नहीं',
       'ab.support': '📱 Support: WhatsApp या call — जवाब आमतौर पर कुछ घंटों में।',
       'ab.sb.h': 'सीधी भाषा में — यह सब होता क्या है?',
