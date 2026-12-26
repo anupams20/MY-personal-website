@@ -504,9 +504,8 @@ var DELAY_MS = 7000;   /* how long before the bubble appears */
       msg = 'Better than most clinics. The next wins are in automation and measurement, so growth stops depending on memory and effort.'; }
     document.getElementById('scoreTitle').textContent = title;
     document.getElementById('scoreMsg').textContent = msg;
-    var rec = answers[0] === 0 ? 'Recommended for you: Clinic Starter (₹4,999)'
-            : answers[0] === 1 ? 'Recommended for you: Clinic Growth (₹9,999 — most chosen)'
-            : 'Recommended for you: Hospital Pro (₹34,999)';
+    var rec = answers[0] === 0 ? 'Recommended for you: Clinic Starter (₹4,999 one-time or ₹499/month)'
+            : 'Recommended for you: Clinic Growth (₹14,999 — most chosen)';
     document.getElementById('scoreRec').innerHTML = rec + ' · <a href="#pricing">see package ↓</a>';
     var n = document.getElementById('scoreNum');
     if (reduced) { n.textContent = score; ring.style.strokeDashoffset = 327 - (327 * score / 100); }
@@ -634,7 +633,7 @@ var DELAY_MS = 7000;   /* how long before the bubble appears */
   document.querySelectorAll('.shareFwd').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
-      var msg = 'Dekho — clinic website + OPD software, ₹4,999 se. Demo pehle dikhate hain, payment baad mein.\n' +
+      var msg = 'Dekho — clinic website + OPD software. Website ₹499/month se (ya ₹4,999 one-time). Demo pehle dikhate hain, payment baad mein.\n' +
                 (location.origin && location.origin !== 'null' ? location.origin + location.pathname : 'https://anupamwebworks.com/');
       window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
     });

@@ -3,23 +3,21 @@
  "wa_number": "919670809669",
  "prices": {
   "starter": "4,999",
+  "starter_monthly": "499",
+  "starter_monthly_total": "5,988",
   "growth": "14,999",
-  "hospital": "34,999",
   "renew_growth": "7,999",
-  "renew_hospital": "6,999",
   "addon_posters": "999",
   "addon_reminders": "1,499",
   "addon_video": "1,999",
   "addon_hindi": "1,499",
-  "renew_starter": "1,999",
   "addon_careplan": "999",
   "market_website_yr": "19,999",
   "market_opd_yr": "16,999"
  },
  "delivery": {
   "starter": "3–5 days",
-  "growth": "7–10 days",
-  "hospital": "10–14 days"
+  "growth": "7–10 days"
  },
  "claims": {
   "sites_built": "4,000+ clinics researched across all 75 UP districts (Places pipeline, Oct-Nov 2026)",

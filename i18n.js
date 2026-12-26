@@ -4,7 +4,7 @@
    THE RULE: these stay in ENGLISH, always:
      • Qualifications and institutions — B.Tech, IIT Kanpur, NMC
      • Brand/product names — WhatsApp, Google, OPD, UPI, LinkedIn
-     • Package names — Clinic Starter, Clinic Growth, Hospital Pro
+     • Package names — Clinic Starter, Clinic Growth
      • Numbers, prices, dates, phone numbers
 
    Anything with no entry below simply stays in English (the
@@ -75,7 +75,7 @@ window.I18N = {
       'hero.pill1'  : 'B.Tech, IIT Kanpur',
       'hero.pill2'  : 'सिर्फ़ क्लिनिक के लिए technology partner — पूरा भारत, remote',
       'hero.h1'     : 'आपके क्लिनिक की वेबसाइट भी उतनी ही अच्छी हो, <span class="hl">जितना आपका इलाज।</span>',
-      'hero.lede'   : '<strong>वेबसाइट, OPD सॉफ़्टवेयर और WhatsApp booking</strong> — सिर्फ़ क्लिनिक के लिए। दाम फ़िक्स, <strong class="mark">₹4,999</strong> से.',
+      'hero.lede'   : '<strong>वेबसाइट, OPD सॉफ़्टवेयर और WhatsApp booking</strong> — सिर्फ़ क्लिनिक के लिए। दाम फ़िक्स — <strong class="mark">₹4,999</strong> एक बार, या <strong class="mark">₹499/महीना</strong>.',
       'hero.cta1'   : 'WhatsApp करें — फ़्री क्लिनिक डेमो',
       'hero.cta2'   : '▶ 60-सेकंड की जाँच कीजिए',
       'hero.note'   : 'पहले अपनी वेबसाइट देखिए। पसंद आए तभी पैसा दीजिए।',
@@ -143,7 +143,8 @@ window.I18N = {
       'ptrust.4': 'Renewal आपकी मर्ज़ी, कभी ज़बरदस्ती नहीं',
       'tier.1.h': 'Clinic Starter',
       'tier.1.for': 'अकेले practice करने वाले डॉक्टर के लिए — ऑनलाइन ठीक से मौजूद होने का पहला कदम।',
-      'tier.1.note': '📅 3–5 दिन में तैयार · दूसरे साल से ₹1,999/साल',
+      'tier.1.note': '📅 3–5 दिन में तैयार · एक बार दाम — हमेशा के लिए आपकी',
+      'tier.1.alt': 'या ₹499/महीना × 12 — जब चाहें बंद कर दें',
       'tier.1.out': '<strong>मरीज़ आपको ढूँढें और WhatsApp पर book करें.</strong>',
       'tier.1.live': '<strong>3–5 दिन में live</strong>',
       'tier.pop': 'सबसे ज़्यादा चुना गया',
@@ -152,12 +153,7 @@ window.I18N = {
       'tier.2.note': '📅 7–10 दिन में तैयार · फिर ₹7,999/साल',
       'tier.2.out': '<strong>"near me" खोज में दिखिए — और OPD बिना रजिस्टर चलाइए.</strong>',
       'tier.2.live': '<strong>7–10 दिन में live</strong>',
-      'tier.3.h': 'Hospital Pro',
-      'tier.3.for': 'कई डॉक्टरों वाले क्लिनिक, nursing home और हॉस्पिटल के लिए।',
-      'tier.3.note': '📅 10–14 दिन में तैयार · फिर ₹6,999/साल',
-      'tier.3.out': '<strong>ऑनलाइन उतने ही professional दिखिए जितनी बड़ी hospital chains.</strong>',
-      'tier.3.live': '<strong>10–14 दिन में live</strong>',
-      'tier.enq': 'पूछताछ करें', 'tier.enq2': 'पूछताछ करें', 'tier.enq3': 'पूछताछ करें',
+      'tier.enq': 'पूछताछ करें', 'tier.enq2': 'पूछताछ करें',
       'tiers.guarantee': '<strong>पहले डेमो। Payment सिर्फ़ approve करने के बाद.</strong>',
       'addons.eye': 'ज़रूरत पड़े तो add-on',
       'addon.1': '🎨 Poster pack — हर महीने 8 त्योहार/health-day पोस्टर · ₹999/महीना',
@@ -267,10 +263,8 @@ window.I18N = {
       'calc.leak': 'fees बह रही है…',
       't1a': 'वेबसाइट + WhatsApp booking', 't1b': 'Google Maps ठीक से set', 't1c': 'आपकी timing, फ़ोटो, सेवाएँ',
       't2a': 'Starter का सब कुछ', 't2b': 'OPD सॉफ़्टवेयर — record + printed ℞', 't2c': 'Google Maps profile पूरा setup',
-      't3a': 'Growth का सब कुछ', 't3b': 'Department पेज + doctor profile', 't3c': 'पूरा content मैं लिखूँगा',
       'work.1.p': 'बच्चों की क्लिनिक। वेबसाइट + OPD सॉफ़्टवेयर, रोज़ाना use.',
       'work.2.p': 'Gynaecology क्लिनिक। Google reviews + WhatsApp booking वाली वेबसाइट.',
-      'work.3.p': '₹34,999 वाला पैकेज, live. Department, booking, packages.',
       'work.4.p': 'Neuropsychiatry क्लिनिक। डॉक्टर के अपने domain पर premium वेबसाइट.',
       'tap.preview': 'Live साइट देखें', 'tap.preview2': 'Live साइट देखें', 'tap.preview3': 'Live डेमो देखें',
 
@@ -408,7 +402,7 @@ window.I18N = {
       'ab.how.2': 'पसंद आए तो details',
       'ab.how.3': 'Site live — Starter 3–5 days, Growth 7–10 days',
       'ab.how.4': 'Payment live होने के बाद',
-      'ab.how.p': 'Fixed pricing: Clinic Starter ₹4,999 · Clinic Growth ₹14,999 — पूरा breakup <a href="/pricing">pricing page</a> पर। कोई hidden charge नहीं।',
+      'ab.how.p': 'Fixed pricing: Clinic Starter ₹4,999 एक बार (या ₹499/महीना × 12 — जब चाहें बंद करें) · Clinic Growth ₹14,999 — पूरा breakup <a href="/pricing">pricing page</a> पर। कोई hidden charge नहीं।',
       'cert.title': '🎓 B.Tech degree — IIT Kanpur (view-only)',
       'cert.load': 'Certificate खुल रहा है…',
       'cert.note': 'Low-resolution, watermark वाली copy — सिर्फ़ verification के लिए। Roll no. और signatures privacy के लिए hide हैं। Screenshot रोकना browser में possible नहीं होता — इसीलिए watermark है।',
@@ -549,6 +543,10 @@ window.I18N = {
       'You. Domain in your name, every login handed over. Patient data stays on your computer.': 'Aapka. Domain aapke naam, saare login aapko. Patient data aapke computer par.',
       '💳 How do payments work?': '💳 Payment kaise hota hai?',
       'See your demo first. Then UPI or bank transfer. Big packages: half on approval, half on go-live.': 'Pehle demo dekhiye. Phir UPI ya bank transfer. Bade package: aadha approval par, aadha live hone par.',
+      '📅 Can I pay monthly instead?': '📅 Monthly payment ho sakta hai?',
+      'Yes — ₹499/month for 12 months instead of ₹4,999 one-time. Same website. After 12 months it is fully yours.': 'Haan — ₹4,999 ek saath ki jagah ₹499/month × 12. Website wahi. 12 mahine baad poori tarah aapki.',
+      '🚪 What if the website is not useful?': '🚪 Website kaam na aaye to?',
+      'On the monthly plan, cancel any month — no questions, no penalty. You stop paying, the site comes down, nothing more owed.': 'Monthly plan mein kisi bhi mahine band kar dijiye — na sawaal, na penalty. Payment ruki, site hati, aage kuchh nahi dena.',
       '📍 My clinic is not in UP. Still possible?': '📍 Clinic UP mein nahi hai. Phir bhi?',
       'Yes — clinics anywhere in India. Everything happens on WhatsApp and calls.': 'Haan — poore Bharat mein. Sab WhatsApp aur call par hota hai.',
       'Discreet booking — even the patient\'s full name is optional': 'Discreet booking — poora naam dena bhi optional',
